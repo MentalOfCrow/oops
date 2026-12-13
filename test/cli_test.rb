@@ -723,6 +723,22 @@ class CLICopyTest < Minitest::Test
     assert_equal [2, "", "oops: unknown command: er (did you mean err?)\n"], run_cli("er")
   end
 
+  # The option parser fails before the first word is checked, so the mistyped
+  # command is reported rather than an option that belongs to the intended one.
+  def test_unknown_command_is_reported_before_an_invalid_option
+    assert_equal [2, "", "oops: unknown command: clera (did you mean clear?)\n"], run_cli("clera", "--dry-run")
+    assert_equal [2, "", "oops: unknown command: stauts (did you mean status?)\n"], run_cli("stauts", "--bogus")
+    assert_equal [2, "", "oops: unknown command: recrod\n"], run_cli("recrod", "--dry-run")
+    assert_equal [2, "", "oops: unknown command: clera (did you mean clear?)\n"], run_cli("clera", "-n")
+  end
+
+  # A known word, a count or a leading option keeps the parser's message.
+  def test_invalid_option_after_a_known_word_or_count_is_still_reported
+    assert_equal [2, "", "oops: invalid option: --dry-run\n"], run_cli("err", "--dry-run")
+    assert_equal [2, "", "oops: invalid option: --dry-run\n"], run_cli("3", "--dry-run")
+    assert_equal [2, "", "oops: invalid option: --dry-run\n"], run_cli("--dry-run", "clera")
+  end
+
   # record is started by the shell snippet, not typed, so a typo of it is never
   # answered with a suggestion.
   def test_unknown_command_does_not_suggest_record

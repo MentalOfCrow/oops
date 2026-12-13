@@ -87,7 +87,10 @@ module Oops
         copy_target = target(parser.parse(argv), count: count, pick: pick)
         check_conflicts(options)
         copy(copy_target, options)
-      rescue OptionParser::ParseError, UsageError => e
+      rescue OptionParser::ParseError => e
+        stderr.puts "oops: #{mistyped_command(argv) || e.message}"
+        2
+      rescue UsageError => e
         stderr.puts "oops: #{e.message}"
         2
       rescue Failure => e
@@ -135,6 +138,20 @@ module Oops
         raise UsageError, COUNT_REPEATED if count
 
         copy_target(count: positive(arg, "N"))
+      end
+
+      # The options are parsed before the first word is looked at, so in
+      # "oops clera --dry-run" the parser rejects --dry-run (an option of
+      # clear) before target can say that clera is the mistake. When parsing
+      # fails and the first word is neither a known command nor a count,
+      # that word is reported instead. A known word such as err keeps the
+      # parser's message, because there the option is the real mistake.
+      def mistyped_command(argv)
+        word = argv.first
+        return if word.nil? || word.start_with?("-") || word.match?(/\A[+-]?\d/)
+        return if SUGGESTIONS.include?(word) || word == "record"
+
+        unknown_command(word)
       end
 
       def unknown_command(word)
