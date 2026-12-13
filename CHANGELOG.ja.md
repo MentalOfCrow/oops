@@ -6,6 +6,7 @@
 
 - 修正: 設定ファイルの `secrets:` に `x*` のような空の文字列にもマッチするパターンがあるとき、警告を出してそのパターンを使わないようにしました（`oops: warning: secret pattern "x*" matches empty text; ignored`。`oops doctor` にも表示されます）。これまではコピーした文字列の文字と文字の間の空の位置がすべて伏せられていました（[#144](https://github.com/ysb3996-blip/oops/issues/144)）。
 - 修正: `(?=a)` や `\b` のように幅ゼロの位置にだけマッチする `secrets:` のパターンが、コピーした文字列の文字と文字の間に `[secret]` を入れたり、その位置を伏せた件数に数えたりしないようにしました（[#154](https://github.com/ysb3996-blip/oops/issues/154)）。
+- 修正: `oops $'\xff\xfe'` のように UTF-8 として正しくない引数を渡したとき、Ruby のバックトレースではなく使い方のエラー（`oops: argument is not valid UTF-8: "\xFF\xFE"`、終了コード 2）を返すようにしました（[#142](https://github.com/ysb3996-blip/oops/issues/142)）。
 
 ## 0.9.1 - 2026-12-12
 
