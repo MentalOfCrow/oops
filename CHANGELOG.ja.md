@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) | 日本語
 
+## Unreleased
+
+- 修正: 設定ファイルの `replace:` に `"": laptop` や `~: laptop` のような空のキーがあるとき、警告を出してそのキーを使わないようにしました（`oops: warning: blank replace key ignored`。`oops doctor` にも表示されます）。これまでは何も言わずに捨てられ、`oops doctor` は設定を (ok) と表示していました（[#155](https://github.com/ysb3996-blip/oops/issues/155)）。
+
 ## 0.9.2 - 2026-12-20
 
 - 追加: `oops --json`: 各項目の `secrets_masked` はコマンドと出力でマスクした秘密情報の件数です。`--show-secrets` を指定すると常に `0` になります（[#91](https://github.com/ysb3996-blip/oops/issues/91)）。[@victorhobdev](https://github.com/victorhobdev) さんによる貢献（[#167](https://github.com/ysb3996-blip/oops/pull/167)）。

@@ -2,6 +2,10 @@
 
 English | [日本語](CHANGELOG.ja.md)
 
+## Unreleased
+
+- Fixed: an empty key under `replace:` in the config, such as `"": laptop` or `~: laptop`, is now skipped with a warning (`oops: warning: blank replace key ignored`, also shown by `oops doctor`). It used to be dropped silently, so `oops doctor` reported the config as ok ([#155](https://github.com/ysb3996-blip/oops/issues/155)).
+
 ## 0.9.2 - 2026-12-20
 
 - Added: `oops --json`: Each item's `secrets_masked` counts secrets masked in its command and output. It is zero with `--show-secrets` ([#91](https://github.com/ysb3996-blip/oops/issues/91)). Contributed by [@victorhobdev](https://github.com/victorhobdev) in [#167](https://github.com/ysb3996-blip/oops/pull/167).
