@@ -4,7 +4,7 @@
 
 ## Unreleased
 
-- 修正: 設定ファイルの `replace:` に `"": laptop` や `~: laptop` のような空のキーがあるとき、警告を出してそのキーを使わないようにしました（`oops: warning: blank replace key ignored`。`oops doctor` にも表示されます）。これまでは何も言わずに捨てられ、`oops doctor` は設定を (ok) と表示していました（[#155](https://github.com/ysb3996-blip/oops/issues/155)）。
+- 修正: 設定ファイルの `replace:` に `"": laptop` や `~: laptop` のような空のキーがあるとき、警告を出してそのキーを使わないようにしました（`oops: warning: blank replace key ignored`。`oops doctor` にも表示されます）。これまでは何も言わずに捨てられ、`oops doctor` は設定を (ok) と表示していました（[#155](https://github.com/ysb3996-blip/oops/issues/155)）。[@MentalOfCrow](https://github.com/MentalOfCrow) さんによる貢献（[#160](https://github.com/ysb3996-blip/oops/pull/160)）。
 
 ## 0.9.2 - 2026-12-20
 
