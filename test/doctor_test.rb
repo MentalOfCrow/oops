@@ -33,6 +33,30 @@ class DoctorTest < Minitest::Test
     assert_includes report(env), "shell: zsh, hooks: missing\n"
   end
 
+  def fake_gh(script)
+    bin = File.join(@dir, "bin")
+    FileUtils.mkdir_p(bin)
+    File.write(File.join(bin, "gh"), "#!/bin/sh\n#{script}\n")
+    File.chmod(0o755, File.join(bin, "gh"))
+    @env.merge("PATH" => bin)
+  end
+
+  def test_reports_the_gh_version_for_gist
+    env = fake_gh("echo 'gh version 2.103.3 (2026-11-30)'; echo 'https://github.com/cli/cli/releases/tag/v2.103.3'")
+    assert_includes report(env), "gist: gh 2.103.3\n"
+  end
+
+  # PATH holds only the temporary directory: CI runners have a real gh in /usr/bin.
+  def test_reports_a_missing_gh_for_gist
+    assert_includes report(@env.merge("PATH" => @dir)),
+                    "gist: gh not found (needed for --gist: https://cli.github.com)\n"
+  end
+
+  def test_reports_a_gh_that_fails_or_prints_no_version
+    assert_includes report(fake_gh("exit 1")), "gist: gh (version unknown)\n"
+    assert_includes report(fake_gh("echo hello")), "gist: gh (version unknown)\n"
+  end
+
   def test_reports_recording_paused_and_sizes
     sd = File.join(@dir, "s")
     FileUtils.mkdir_p(sd)

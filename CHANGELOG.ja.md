@@ -5,6 +5,7 @@
 ## Unreleased
 
 - 修正: 設定ファイルの `replace:` に `"": laptop` や `~: laptop` のような空のキーがあるとき、警告を出してそのキーを使わないようにしました（`oops: warning: blank replace key ignored`。`oops doctor` にも表示されます）。これまでは何も言わずに捨てられ、`oops doctor` は設定を (ok) と表示していました（[#155](https://github.com/ysb3996-blip/oops/issues/155)）。[@MentalOfCrow](https://github.com/MentalOfCrow) さんによる貢献（[#160](https://github.com/ysb3996-blip/oops/pull/160)）。
+- 追加: `oops doctor` が `oops --gist` を使えるかどうかを表示するようにしました（`gist: gh 2.103.3`、または `gist: gh not found (needed for --gist: https://cli.github.com)`）。GitHub に接続することになるため、`gh` がログイン済みかどうかは確かめません（[#87](https://github.com/ysb3996-blip/oops/issues/87)）。[@MentalOfCrow](https://github.com/MentalOfCrow) さんによる貢献。
 
 ## 0.9.2 - 2026-12-20
 

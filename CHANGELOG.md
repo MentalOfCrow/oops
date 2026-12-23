@@ -5,6 +5,7 @@ English | [日本語](CHANGELOG.ja.md)
 ## Unreleased
 
 - Fixed: an empty key under `replace:` in the config, such as `"": laptop` or `~: laptop`, is now skipped with a warning (`oops: warning: blank replace key ignored`, also shown by `oops doctor`). It used to be dropped silently, so `oops doctor` reported the config as ok ([#155](https://github.com/ysb3996-blip/oops/issues/155)). Contributed by [@MentalOfCrow](https://github.com/MentalOfCrow) in [#160](https://github.com/ysb3996-blip/oops/pull/160).
+- Added: `oops doctor` says whether `oops --gist` can run: `gist: gh 2.103.3`, or `gist: gh not found (needed for --gist: https://cli.github.com)`. It does not check whether `gh` is logged in, which would contact GitHub ([#87](https://github.com/ysb3996-blip/oops/issues/87)). Contributed by [@MentalOfCrow](https://github.com/MentalOfCrow).
 
 ## 0.9.2 - 2026-12-20
 
