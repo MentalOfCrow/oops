@@ -39,11 +39,17 @@ module Oops
     end
 
     def apply(data)
-      (data.keys.map(&:to_s) - KNOWN_KEYS).each { |k| @warnings << "unknown key: #{k}" }
+      (data.keys.map(&:to_s) - KNOWN_KEYS).each { |k| @warnings << unknown_key(k) }
       apply_replace(data["replace"]) if data.key?("replace")
       apply_secrets(data["secrets"]) if data.key?("secrets")
       apply_clipboard(data["clipboard"]) if data.key?("clipboard")
       apply_retention_days(data["retention_days"]) if data.key?("retention_days")
+    end
+
+    def unknown_key(key)
+      require "did_you_mean"
+      guess = DidYouMean::SpellChecker.new(dictionary: KNOWN_KEYS).correct(key).first
+      guess ? "unknown key: #{key} (did you mean #{guess}?)" : "unknown key: #{key}"
     end
 
     # YAML reads `clipboard: true` (or false) as a boolean; as a command it

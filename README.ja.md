@@ -449,7 +449,7 @@ retention_days: 7   # この日数より古いコマンドを削除する。fals
 - 最初の行が `recording: yes` なのに `shell: zsh, hooks: missing`: シェルは記録されていますが、フックが読み込まれていないので、コマンドはログに残りません。行を rc ファイルに書かず、プロンプトで入力した可能性があります。記録される側のシェルは rc ファイルを読み直すので、行が rc ファイルに必要です。足したら新しいタブを開いてください。
 - `gist: gh not found (needed for --gist: https://cli.github.com)`: `oops --gist` には GitHub CLI が必要です。https://cli.github.com から入れて、一度 `gh auth login` を実行してください。`gh` が見つかれば、`gist: gh 2.103.3` のようにそのバージョンを表示します。doctor を速く、オフラインでも動くようにするため、`gh` がログイン済みかどうかは確かめません。
 - `pbcopy`・`wl-copy`・`xclip`・`xsel` のつもりが `clipboard: osc52` になる: そのツールが `PATH` にありません（または `DISPLAY` / `WAYLAND_DISPLAY` が設定されていません）。インストールするか、設定ファイルで `clipboard:` を指定してください。SSH 越しなら `osc52` で正常です。
-- `config: /Users/you/.config/oops/config.yml (unknown key: clipbord)`: キーの綴りの誤りです。そのキーは無視されます。`(could not parse /Users/you/.config/oops/config.yml: ...)` は YAML が壊れていて、oops が設定なしで動いていることを表します。`(missing)` は設定ファイルがないだけで、問題ありません。
+- `config: /Users/you/.config/oops/config.yml (unknown key: clipbord (did you mean clipboard?))`: キーの綴りの誤りです。そのキーは無視され、近い既知のキーがあればその名前も表示されます。`(could not parse /Users/you/.config/oops/config.yml: ...)` は YAML が壊れていて、oops が設定なしで動いていることを表します。`(missing)` は設定ファイルがないだけで、問題ありません。
 - `warning: ~/.bashrc sets a DEBUG trap ...` または `warning: ~/.bashrc assigns PROMPT_COMMAND without appending ...`（bash のみ）: `oops init bash` の行より下の行が、oops のフックを置き換えることがあります。その行を oops の行より上に移してください。`PROMPT_COMMAND` の代入なら、今の値を残す形にしてもかまいません（`PROMPT_COMMAND="...;$PROMPT_COMMAND"`）。
 
 どれにも当てはまらないときは、`oops doctor` の出力全体を付けて[バグ報告](https://github.com/ysb3996-blip/oops/issues/new?template=bug_report.md)を出してください（セッションログは貼らないでください）。
