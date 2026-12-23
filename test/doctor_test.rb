@@ -57,6 +57,17 @@ class DoctorTest < Minitest::Test
     assert_includes report(fake_gh("echo hello")), "gist: gh (version unknown)\n"
   end
 
+  # The interpreter named on the #! line can't be run, so starting gh fails
+  # with EACCES rather than ENOENT.
+  def test_reports_a_gh_that_cannot_be_started
+    interpreter = File.join(@dir, "not-executable")
+    File.write(interpreter, "")
+    File.chmod(0o644, interpreter)
+    env = fake_gh("exit 0")
+    File.write(File.join(@dir, "bin", "gh"), "#!#{interpreter}\n")
+    assert_match(/^gist: unknown \(gh: Permission denied.*\)$/, report(env))
+  end
+
   def test_reports_recording_paused_and_sizes
     sd = File.join(@dir, "s")
     FileUtils.mkdir_p(sd)
