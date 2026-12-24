@@ -49,6 +49,20 @@ class GistTest < Minitest::Test
     assert_equal Oops::Gist::NO_GH, error.message
   end
 
+  def test_version_reads_the_first_line_of_gh_version
+    env = gh("echo 'gh version 2.103.3 (2026-11-30)'; echo 'https://github.com/cli/cli/releases/tag/v2.103.3'")
+    assert_equal "2.103.3", Oops::Gist.version(env: env)
+  end
+
+  def test_version_is_nil_when_gh_fails
+    assert_nil Oops::Gist.version(env: gh("echo 'gh version 2.1.0'; exit 1"))
+  end
+
+  def test_version_of_a_missing_gh_raises_not_found
+    error = assert_raises(Oops::Gist::NotFound) { Oops::Gist.version(env: { "PATH" => @dir }) }
+    assert_equal Oops::Gist::NO_GH, error.message
+  end
+
   def test_other_spawn_errors_are_reported
     singleton = Open3.singleton_class
     singleton.alias_method(:__orig_popen3, :popen3)

@@ -1,4 +1,5 @@
 require_relative "clipboard"
+require_relative "gist"
 
 module Oops
   # `oops doctor`: one `label: value` line per check (spec 7.8). Best effort:
@@ -24,6 +25,7 @@ module Oops
         lines.concat(recording_lines)
         lines << shell_line
         lines << clipboard_line
+        lines << gist_line
         lines << "config: #{config_line}"
         lines << sessions_line
         lines << "ruby: #{RUBY_VERSION} (#{RUBY_PLATFORM})"
@@ -89,6 +91,17 @@ module Oops
         "clipboard: #{backend.name}"
       rescue StandardError => e
         "clipboard: unknown (#{e.message})"
+      end
+
+      # Only whether --gist can run gh: `gh auth status` would contact GitHub,
+      # and doctor stays fast and works offline.
+      def gist_line
+        version = Gist.version(env: env)
+        "gist: gh #{version || '(version unknown)'}"
+      rescue Gist::NotFound
+        "gist: gh not found (needed for --gist: https://cli.github.com)"
+      rescue StandardError => e
+        "gist: unknown (#{e.message})"
       end
 
       def config_line

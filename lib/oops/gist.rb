@@ -5,11 +5,14 @@ module Oops
   # oops never talks to GitHub or touches a token itself; gh does both.
   module Gist
     class Error < StandardError; end
+    class NotFound < Error; end
 
     FILENAME = "oops.md".freeze
     # Seconds to wait for gh; it has to reach GitHub, so this is longer than
     # the clipboard timeout.
     TIMEOUT = 30
+    # gh --version only reads its own files, so oops doctor can wait less.
+    VERSION_TIMEOUT = 5
     NO_GH = "--gist needs the GitHub CLI (gh). Install it from https://cli.github.com " \
             "and run  gh auth login  once.".freeze
     NOT_LOGGED_IN = "gh is not logged in to GitHub. Run  gh auth login  first.".freeze
@@ -27,6 +30,13 @@ module Oops
       raise Error, "gh gist create printed no URL" if url.nil?
 
       url
+    end
+
+    # The version from the first line of `gh --version`, or nil when gh fails
+    # or prints no version. Raises NotFound when gh is not on PATH.
+    def version(env: ENV, timeout: VERSION_TIMEOUT)
+      out, _err, status = capture(%w[gh --version], "", env, timeout)
+      status.success? ? out.lines.first.to_s[/\d+(?:\.\d+)+/] : nil
     end
 
     def capture(argv, text, env, timeout)
@@ -47,7 +57,7 @@ module Oops
         [readers[0].value.to_s, readers[1].value.to_s, wait.value]
       end
     rescue Errno::ENOENT
-      raise Error, NO_GH
+      raise NotFound, NO_GH
     rescue SystemCallError, IOError => e
       raise Error, "gh: #{e.message}"
     end
