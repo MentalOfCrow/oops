@@ -34,6 +34,16 @@ class ConfigTest < Minitest::Test
     end
   end
 
+  def test_unknown_key_close_to_a_known_one_suggests_it
+    Dir.mktmpdir do |d|
+      File.write("#{d}/c.yml", "clipbord: pbcopy\nretention_day: 3\n")
+      c = Oops::Config.load("#{d}/c.yml")
+      assert_equal ["unknown key: clipbord (did you mean clipboard?)",
+                    "unknown key: retention_day (did you mean retention_days?)"], c.warnings
+      assert_equal "auto", c.clipboard
+    end
+  end
+
   def test_blank_replace_key_warns_and_is_skipped
     Dir.mktmpdir do |d|
       File.write("#{d}/c.yml", "replace:\n  \"\": laptop\n  ab: x\n")
