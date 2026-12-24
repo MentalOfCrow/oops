@@ -6,7 +6,10 @@ English | [日本語](CHANGELOG.ja.md)
 
 - Added: an unknown key in the config that is close to a known one now names it, as a mistyped subcommand does: `unknown key: clipbord (did you mean clipboard?)`, on stderr when copying and in `oops doctor`. When nothing is close, the warning is unchanged ([#145](https://github.com/ysb3996-blip/oops/issues/145)). Contributed by [@MentalOfCrow](https://github.com/MentalOfCrow) in [#178](https://github.com/ysb3996-blip/oops/pull/178).
 - Added: `github_collapse_lines` in the config sets how many lines an output may have before `--github` folds it. The default is still 30; `0` always folds and `false` never folds ([#89](https://github.com/ysb3996-blip/oops/issues/89)). Contributed by [@lejeprince](https://github.com/lejeprince) in [#190](https://github.com/ysb3996-blip/oops/pull/190).
+- Added: `oops doctor` lists every `oops` on `PATH` in order and marks the one that is running with `(this one)`, so an old copy that comes first is easy to spot ([#57](https://github.com/ysb3996-blip/oops/issues/57)). Contributed by [@lejeprince](https://github.com/lejeprince) in [#191](https://github.com/ysb3996-blip/oops/pull/191).
 - Fixed: when there is no clipboard tool, or OSC 52 cannot write to the terminal, the error now suggests `oops --print` ([#60](https://github.com/ysb3996-blip/oops/issues/60)). Contributed by [@victorhobdev](https://github.com/victorhobdev) in [#168](https://github.com/ysb3996-blip/oops/pull/168).
+- Docs: the README says that commands chained with `;`, `&&` or `||` on one line are recorded as one command, with the exit code of the last one that ran ([#7](https://github.com/ysb3996-blip/oops/issues/7)). Contributed by [@lejeprince](https://github.com/lejeprince) in [#192](https://github.com/ysb3996-blip/oops/pull/192).
+- Docs: the README has an Uninstall section that covers every way to install oops ([#148](https://github.com/ysb3996-blip/oops/issues/148)). Contributed by [@lejeprince](https://github.com/lejeprince) in [#194](https://github.com/ysb3996-blip/oops/pull/194).
 
 ## 0.10.0 - 2026-12-24
 

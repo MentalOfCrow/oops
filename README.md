@@ -106,7 +106,7 @@ Where to put the line matters:
 - In zsh the shell is restarted as a non-login shell, so setup that lives only in `~/.zlogin` is not applied to the recorded shell. Keep it in `~/.zprofile` or `~/.zshrc` (above the line). In bash, a login shell is restarted with `-l`, and in fish with `--login`.
 - fish is restarted just before its first prompt, so all of `config.fish` runs in both the outer and the recorded shell, wherever the line is. (Starting it earlier would also catch `fish -i -c` and `fish -i script.fish`, which never show a prompt and must not be restarted.)
 
-If something looks wrong, run `oops doctor`. It reports whether this tab is recorded, the shell and whether the hooks are loaded, every `oops` executable on `PATH` (marking the one this copy runs as `(this one)`), which clipboard method will be used, whether the GitHub CLI for `--gist` is installed, the config file, the size of the session logs, and the Ruby version.
+If something looks wrong, run `oops doctor`. It reports whether this tab is recorded, the shell and whether the hooks are loaded, every `oops` executable on `PATH` (marking the one that is running with `(this one)`), which clipboard method will be used, whether the GitHub CLI for `--gist` is installed, the config file, the size of the session logs, and the Ruby version.
 
 To turn oops off for one shell, start it with `OOPS_DISABLE=1` (for example `OOPS_DISABLE=1 zsh`). The snippet then does nothing.
 
