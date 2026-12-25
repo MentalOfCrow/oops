@@ -4,6 +4,7 @@
 
 ## Unreleased
 
+- 修正: RubyGems APIキー（`rubygems_` のあとに16進48桁）も、npmトークンと同じように秘密情報として伏せるようにしました（[#185](https://github.com/ysb3996-blip/oops/issues/185)）。
 - 追加: 設定ファイルの知らないキーが既知のキーに近いとき、サブコマンドの打ち間違いと同じように、そのキーを示すようにしました（`unknown key: clipbord (did you mean clipboard?)`。コピー時の標準エラーと `oops doctor` に表示されます）。近いキーが無いときの警告はこれまでどおりです（[#145](https://github.com/ysb3996-blip/oops/issues/145)）。[@MentalOfCrow](https://github.com/MentalOfCrow) さんによる貢献（[#178](https://github.com/ysb3996-blip/oops/pull/178)）。
 - 追加: 設定ファイルの `github_collapse_lines` で、`--github` が出力を折りたたむ行数を変えられるようにしました。標準は 30 行のままで、`0` なら常に折りたたみ、`false` なら折りたたみません（[#89](https://github.com/ysb3996-blip/oops/issues/89)）。[@lejeprince](https://github.com/lejeprince) さんによる貢献（[#190](https://github.com/ysb3996-blip/oops/pull/190)）。
 - 追加: `oops doctor` が `PATH` 上のすべての `oops` を順に並べ、いま動いているものに `(this one)` を付けるようにしました。古い `oops` が先にあるときに気づけます（[#57](https://github.com/ysb3996-blip/oops/issues/57)）。[@lejeprince](https://github.com/lejeprince) さんによる貢献（[#191](https://github.com/ysb3996-blip/oops/pull/191)）。
