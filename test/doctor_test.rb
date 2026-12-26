@@ -34,6 +34,13 @@ class DoctorTest < Minitest::Test
     assert_includes report(env), "shell: zsh, hooks: missing\n"
   end
 
+  # $SHELL is the login shell; a tab running fish under a zsh login shell
+  # still loads the fish snippet, which exports the shell it loaded under.
+  def test_shell_comes_from_the_snippet_not_the_login_shell
+    env = @env.merge("__OOPS_SHELL" => "fish", "__OOPS_SHELL_VERSION" => "4.1")
+    assert_includes report(env), "shell: fish 4.1, hooks: missing\n"
+  end
+
   def fake_gh(script)
     bin = File.join(@dir, "bin")
     FileUtils.mkdir_p(bin)
@@ -216,6 +223,16 @@ class DoctorTest < Minitest::Test
   def test_no_bash_warnings_before_the_init_line_or_without_one
     refute_includes bash_report("trap 'x' DEBUG\nPROMPT_COMMAND='y'\n#{INIT}"), "warning"
     refute_includes bash_report("trap 'x' DEBUG\nPROMPT_COMMAND='y'\n"), "warning"
+  end
+
+  def test_bash_warnings_follow_the_loaded_shell_not_the_login_shell
+    File.write(File.join(@dir, ".bashrc"), "#{INIT}trap 'x' DEBUG\n")
+
+    out = report(@env.merge("SHELL" => "/bin/zsh", "__OOPS_SHELL" => "bash"))
+    assert_includes out, "DEBUG trap"
+
+    out = report(@env.merge("SHELL" => "/bin/bash", "__OOPS_SHELL" => "fish"))
+    refute_includes out, "warning"
   end
 
   def test_debug_trap_resets_listings_and_comments_are_not_warned_about
